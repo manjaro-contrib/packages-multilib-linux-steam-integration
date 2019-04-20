@@ -3,7 +3,7 @@
 
 pkgname=linux-steam-integration
 pkgver=0.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Helper for enabling better Steam integration on Linux"
 url="https://github.com/clearlinux/linux-steam-integration"
 arch=('x86_64')
@@ -21,7 +21,7 @@ build() {
   arch-meson "$pkgname-$pkgver" build \
     -Dwith-shim=co-exist \
     -Dwith-frontend=true \
-    -Dwith-steam-binary=/usr/lib/steam/steam \
+    -Dwith-steam-binary=/usr/bin/steam \
     -Dwith-new-libcxx-abi=true
 
   ninja -C build
