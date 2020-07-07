@@ -46,7 +46,7 @@ build() {
 }
 
 package() {
-  DESTDIR="$pkgdir" meson install -C build install
-  DESTDIR="$pkgdir" meson install -C build32 install
+  DESTDIR="$pkgdir" meson install -C build
+  DESTDIR="$pkgdir" meson install -C build32
 }
 
