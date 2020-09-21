@@ -11,7 +11,7 @@ url="https://github.com/clearlinux/linux-steam-integration"
 arch=('x86_64')
 license=('LGPL2.1')
 depends=('gtk3' 'steam')
-makedepends=('git' 'meson' 'gcc-multilib')
+makedepends=('git' 'meson')
 optdepends=('steam-native-runtime: A package for installing all required deps for the native runtime.')
 source=("https://github.com/clearlinux/linux-steam-integration/releases/download/v$pkgver/linux-steam-integration-$pkgver.tar.xz"{,.asc}
         "2.patch")
