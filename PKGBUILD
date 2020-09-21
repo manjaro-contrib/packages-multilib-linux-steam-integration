@@ -5,7 +5,7 @@
 
 pkgname=linux-steam-integration
 pkgver=0.7.3
-pkgrel=3
+pkgrel=4
 pkgdesc="Helper for enabling better Steam integration on Linux"
 url="https://github.com/clearlinux/linux-steam-integration"
 arch=('x86_64')
@@ -13,15 +13,21 @@ license=('LGPL2.1')
 depends=('gtk3' 'steam')
 makedepends=('git' 'meson' 'gcc-multilib')
 optdepends=('steam-native-runtime: A package for installing all required deps for the native runtime.')
-source=("https://github.com/clearlinux/linux-steam-integration/releases/download/v$pkgver/linux-steam-integration-$pkgver.tar.xz"{,.asc})
+source=("https://github.com/clearlinux/linux-steam-integration/releases/download/v$pkgver/linux-steam-integration-$pkgver.tar.xz"{,.asc}
+        "2.patch")
 sha512sums=('b68ae89c5e93d6424fe1b91666cac32c241f7f3cff24cf7f4f6b1ad57c1d537fbce60a6d64999c7e568f1f29152a44a7366d100c7ad1a70cdb1e0a8fb7cf8b6a'
-            'SKIP')
+            'SKIP'
+            'da5aeb435dc031b2be3fc27b8b9e5acbee51afff42f6f4db527ea4f034eb3601348439675e791d359a26070b45dda5a50fa204be2db72625c63d980aeeec01c4')
 validpgpkeys=('22512D02C191D39D5EC4FDCDBFF2F5A2CA201B84') # Ikey Doherty (Software Engineer, Intel Corporation) <ikey.doherty@intel.com>
 
 prepare() {
 	cd "$pkgname-$pkgver"
 	# Allow steam to load private libpangocairo
 	sed -i '/"libpango-1.0.so",/a \        \"libpangocairo-1.0.so",' src/intercept/main.c
+
+	# Partially revert 2877813 | Upstream issue #82
+	# https://github.com/clearlinux/linux-steam-integration/pull/2
+	patch -Np1 -i "$srcdir/2.patch"
 }
 
 build() {
