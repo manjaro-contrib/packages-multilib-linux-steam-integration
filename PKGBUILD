@@ -5,7 +5,7 @@
 
 pkgname=linux-steam-integration
 pkgver=0.7.3
-pkgrel=5
+pkgrel=6
 pkgdesc="Helper for enabling better Steam integration on Linux"
 url="https://github.com/clearlinux/linux-steam-integration"
 arch=('x86_64')
@@ -14,10 +14,12 @@ depends=('gtk3' 'steam')
 makedepends=('git' 'meson')
 optdepends=('steam-native-runtime: A package for installing all required deps for the native runtime.')
 source=("https://github.com/clearlinux/linux-steam-integration/releases/download/v$pkgver/linux-steam-integration-$pkgver.tar.xz"{,.asc}
-        "2.patch")
+        "2.patch"
+        "$pkgname.desktop")
 sha512sums=('b68ae89c5e93d6424fe1b91666cac32c241f7f3cff24cf7f4f6b1ad57c1d537fbce60a6d64999c7e568f1f29152a44a7366d100c7ad1a70cdb1e0a8fb7cf8b6a'
             'SKIP'
-            'da5aeb435dc031b2be3fc27b8b9e5acbee51afff42f6f4db527ea4f034eb3601348439675e791d359a26070b45dda5a50fa204be2db72625c63d980aeeec01c4')
+            'da5aeb435dc031b2be3fc27b8b9e5acbee51afff42f6f4db527ea4f034eb3601348439675e791d359a26070b45dda5a50fa204be2db72625c63d980aeeec01c4'
+            'e459ee358f0c48808108fc7564f59f73c56de12b2d493b97763f9f45f73e867a28760170d437e98dcb68174a006e6185e609e66f8ba15ed28c4a3b3c8c7782e2')
 validpgpkeys=('22512D02C191D39D5EC4FDCDBFF2F5A2CA201B84') # Ikey Doherty (Software Engineer, Intel Corporation) <ikey.doherty@intel.com>
 
 prepare() {
@@ -54,5 +56,7 @@ build() {
 package() {
   DESTDIR="$pkgdir" meson install -C build
   DESTDIR="$pkgdir" meson install -C build32
+
+  install -Dm644 "$pkgname.desktop" -t "$pkgdir/usr/share/applications"
 }
 
