@@ -63,8 +63,8 @@ build() {
 }
 
 package() {
-  DESTDIR="$pkgdir" meson install -C build
-  DESTDIR="$pkgdir" meson install -C build32
+  meson install -C build --destdir "$pkgdir"
+  meson install -C build32 --destdir "$pkgdir"
 
   install -Dm644 lsi-steam.desktop -t "$pkgdir/usr/share/applications"
 }
