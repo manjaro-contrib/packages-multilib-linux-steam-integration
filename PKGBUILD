@@ -26,7 +26,7 @@ prepare() {
   cd "$srcdir/$pkgname"
   git submodule init
   git config submodule.src/libnica.url "$srcdir/libnica"
-  git submodule update
+  git -c protocol.file.allow=always submodule update
 
   # Partially revert 2877813 | Upstream issue #82
   # https://github.com/clearlinux/linux-steam-integration/pull/2
@@ -62,4 +62,3 @@ package() {
   meson install -C build --destdir "$pkgdir"
   meson install -C build32 --destdir "$pkgdir"
 }
-
