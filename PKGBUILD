@@ -5,7 +5,7 @@
 
 pkgname=linux-steam-integration
 pkgver=0.7.3
-pkgrel=13
+pkgrel=14
 pkgdesc="Helper for enabling better Steam integration on Linux"
 url="https://github.com/getsolus/linux-steam-integration"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=('gtk3' 'lib32-gcc-libs' 'lib32-libvpx' 'steam')
 makedepends=('git' 'meson')
 optdepends=('steam-native-runtime: A package for installing all required deps for the native runtime.')
 provides=('liblsi-redirect.so-64' 'liblsi-intercept.so-64' 'liblsi-redirect.so-32' 'liblsi-intercept.so-32')
-_commit=93d6b89129d970b6203a7d6f6396a26bc6ce3fdb  # branch/master
+_commit=dffff457d11ecbbb3852a5f6bae813dcfadb3165  # branch/master
 source=("git+https://github.com/getsolus/linux-steam-integration.git#commit=$_commit"
         'git+https://github.com/intel/libnica.git'
         'partially-revert-2877813.patch'
@@ -25,7 +25,7 @@ sha256sums=('SKIP'
             '31fa5343372a98e294278daf913dc2d02c47f0fece482f759793372e4195efb2')
 
 prepare() {
-  cd "$srcdir/$pkgname"
+  cd "$pkgname"
   git submodule init
   git config submodule.src/libnica.url "$srcdir/libnica"
   git -c protocol.file.allow=always submodule update
